@@ -8,7 +8,7 @@ and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Dates are npm publish dates. Entries up to and including 1.2.1 were backfilled
 on 2026-09-14 from git history and are deliberately brief.
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-03
 
 ### Breaking
 

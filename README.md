@@ -173,7 +173,7 @@ The event object passed to the event listener has the following properties:
 
 ## Guard indexes
 
-If a list has any [guard indexes](https://jsonpad.io/documentation/indexing), the
+If a list has any [guard indexes](https://jsonpad.io/docs/indexing#guard-indexes), the
 values they point at are removed from an item's `data` before the event is
 published, so they never reach a realtime client.
 
