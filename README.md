@@ -12,15 +12,7 @@ npm install @basementuniverse/jsonpad-realtime-sdk
 
 Create an instance of the JSONPad Realtime SDK and pass in your API token:
 
-Node (JS):
-
-```js
-const JSONPadRealtime = require('@basementuniverse/jsonpad-realtime-sdk').default;
-
-const jsonpadRealtime = new JSONPadRealtime('your-api-token');
-```
-
-Node (TS):
+ES modules (Node, TypeScript and bundlers):
 
 ```ts
 import JSONPadRealtime from '@basementuniverse/jsonpad-realtime-sdk';
@@ -28,10 +20,20 @@ import JSONPadRealtime from '@basementuniverse/jsonpad-realtime-sdk';
 const jsonpadRealtime = new JSONPadRealtime('your-api-token');
 ```
 
+CommonJS (`require`):
+
+```js
+const JSONPadRealtime = require('@basementuniverse/jsonpad-realtime-sdk').default;
+
+const jsonpadRealtime = new JSONPadRealtime('your-api-token');
+```
+
+Before 2.0, a default import in Node's ES modules gave the whole module, so code had to use `JSONPadRealtime.default`. That's no longer needed.
+
 Browser:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@basementuniverse/jsonpad-realtime-sdk@1.2.1/build/jsonpad-realtime-sdk.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@basementuniverse/jsonpad-realtime-sdk@2/build/jsonpad-realtime-sdk.js"></script>
 <script>
 
 const jsonpadRealtime = new JSONPadRealtime.default('your-api-token');

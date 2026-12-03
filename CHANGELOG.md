@@ -8,6 +8,25 @@ and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Dates are npm publish dates. Entries up to and including 1.2.1 were backfilled
 on 2026-09-14 from git history and are deliberately brief.
 
+## [2.0.0] - Unreleased
+
+### Breaking
+
+- **The package has an `exports` map.** Only the package itself,
+  `package.json` and files under `build/` can be imported; deep imports of
+  anything else no longer resolve.
+
+### Fixed
+
+- **A default import works in Node's ES modules.** `import JSONPadRealtime
+  from '@basementuniverse/jsonpad-realtime-sdk'` gave the whole module
+  object, so code had to use `JSONPadRealtime.default`. There's now an ES
+  module build for Node (`build/jsonpad-realtime-sdk.node.mjs`, with its own
+  types) that `import` resolves to. `require()` still gets the CommonJS build
+  (`require(...).default` is the class), and bundlers targeting browsers
+  still get the browser build through the `browser` condition. Change any
+  `.default` in ES module code.
+
 ## [1.6.0] - 2026-09-16
 
 ### Fixed

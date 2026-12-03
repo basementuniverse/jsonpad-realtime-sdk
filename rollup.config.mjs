@@ -44,6 +44,21 @@ export default [
       }),
     ],
   },
+  // Node ES module build, for import: like the CommonJS build, but a default
+  // import is the JSONPadRealtime class
+  {
+    input: 'src/index.ts',
+    output: {
+      file: 'build/jsonpad-realtime-sdk.node.mjs',
+      format: 'es',
+    },
+    external: ['socket.io-client'],
+    plugins: [
+      typescript({
+        declaration: false,
+      }),
+    ],
+  },
   {
     input: './build/index.d.ts',
     output: [{
