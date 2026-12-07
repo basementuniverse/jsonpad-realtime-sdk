@@ -8,6 +8,32 @@ and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Dates are npm publish dates. Entries up to and including 1.2.1 were backfilled
 on 2026-09-14 from git history and are deliberately brief.
 
+## [2.1.0] - 2026-12-07
+
+Needs the JSONPad API from the 2026-12-07 release for `listPathName`,
+`identity` and `size` to be sent; with an older API they're missing.
+
+### Added
+
+- **`detail.listPathName`**: the path name of the list an event happened
+  in, so a client that listened by path name doesn't have to look the list
+  up to know which one it was.
+- **Items in events have the same shape as items from the API**: `identity`
+  (`{ id, displayName }` or `null`) and `size` are in the `Item` type (`size`
+  was in the type before but never sent). `identityId` and `listId` are
+  still sent, and are in the type as deprecated.
+
+### Changed
+
+- Items in events no longer have `locked`. It was never in the `Item` type.
+
+### Fixed
+
+- **README**: the event object's data is in `detail`, not `details`. The
+  `connected` / `disconnected` events and the `connected` getter are now
+  documented (a refused connection sends `error`, not `disconnected`),
+  with a polling fallback for when the connection limit is reached.
+
 ## [2.0.0] - 2026-12-03
 
 ### Breaking

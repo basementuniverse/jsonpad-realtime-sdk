@@ -158,18 +158,59 @@ This will listen for any list being updated, and any item being updated.
 
 ## Event object
 
-The event object passed to the event listener has the following properties:
+Events are [`CustomEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent)s, so what happened is in `event.detail`:
 
 ```ts
 {
-  type: string;
-  details: {
+  type: string; // e.g. 'item-created'
+  detail: {
     listId: string;
-    itemId: string;
-    model: any; // This will be a List or Item, depending on the event type
+    listPathName: string | null; // The list's path name when the event happened
+    itemId: string; // For item events
+    model: any; // The List or Item, depending on the event type
   };
 }
 ```
+
+`listPathName` saves looking the list up when you listened by path name:
+
+```js
+jsonpadRealtime.addEventListener('item-created', e => {
+  if (e.detail.listPathName === 'events') {
+    showToast(e.detail.model.data.title);
+  }
+});
+```
+
+An item in an event has the same shape as an item from the API: its owner is
+`model.identity` (`{ id, displayName }`, or `null`), and `model.size` is its
+size in bytes. It also has `identityId` and `listId`, which are deprecated:
+use `model.identity?.id` and `detail.listId`. `model.data` is `null` if the
+item was too large to send in an event; fetch it through the API instead.
+
+## Connection state
+
+`connected` is `true` while the client has a live connection. A
+`connected` event is dispatched each time the connection opens, and a
+`disconnected` event each time an open connection closes. A connection the
+limit refuses never opens, so it sends an `error` event (see
+[Connection limits](#connection-limits)) rather than `disconnected`. So
+start in the fallback, and leave it when the connection opens:
+
+```js
+const realtime = new JSONPadRealtime('your-api-token');
+
+startPolling(); // Until the connection opens
+realtime.addEventListener('connected', () => stopPolling());
+realtime.addEventListener('disconnected', () => startPolling());
+realtime.listen(['item-created', 'item-updated'], ['events']);
+
+console.log(realtime.connected); // false until the connection opens
+```
+
+Because the connection limit is shared by everyone using your app, a client
+can't count on getting a connection. Falling back to fetching the data every
+few seconds while it has none keeps the app working, just less instantly.
 
 ## Guard indexes
 
