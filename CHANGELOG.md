@@ -8,6 +8,14 @@ and this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Dates are npm publish dates. Entries up to and including 1.2.1 were backfilled
 on 2026-09-14 from git history and are deliberately brief.
 
+## [Unreleased]
+
+### Changed
+
+- The README explains that events from before you start listening are never
+  sent, and shows subscribing first, then fetching (again on each
+  `connected` event).
+
 ## [2.1.0] - 2026-12-07
 
 Needs the JSONPad API from the 2026-12-07 release for `listPathName`,

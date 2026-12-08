@@ -212,6 +212,20 @@ Because the connection limit is shared by everyone using your app, a client
 can't count on getting a connection. Falling back to fetching the data every
 few seconds while it has none keeps the app working, just less instantly.
 
+### Subscribe, then fetch
+
+Realtime only delivers what happens while you're listening: there's no
+catch-up, so an event from before the connection opened (or while it was down)
+is never sent. Start listening first, then fetch the current state through the
+API, and apply events on top of it. Fetching first leaves a gap in which a
+change can be missed. Fetching again on each `connected` event covers
+reconnects too:
+
+```js
+realtime.addEventListener('connected', () => refresh()); // Fetch through the API
+realtime.listen(['item-created', 'item-updated'], ['scores']);
+```
+
 ## Guard indexes
 
 If a list has any [guard indexes](https://jsonpad.io/docs/indexing#guard-indexes), the
